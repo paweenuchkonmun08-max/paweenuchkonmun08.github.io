@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ประกาศผู้ฝากเงินมากที่สุด</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    box-sizing:border-box;
+   font-family:'Mali',sans-serif;
+}
+
+body{
+    margin:0;
+    background:#f3e8ff;
+    color:#333;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(90deg,#ff7eb3,#7ea7ff);
+    color:white;
+    text-align:center;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h2{
+    margin:0;
+    font-size:28px;
+}
+
+/* CONTAINER */
+
+.container{
+    padding:15px;
+}
+
+/* FILTER */
+
+.topFilter{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.topFilter h3{
+    margin-top:0;
+    color:#7c8cff;
+}
+
+select,
+input,
+button{
+    width:100%;
+    padding:12px;
+    margin:6px 0;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+select,
+input{
+    background:white;
+    border:1px solid #ddd;
+}
+
+/* BUTTON */
+
+button{
+    background:#7c8cff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.saveBtn{
+    background:#5f6fff;
+}
+
+.editBtn{
+    background:#5c8dff;
+    color:white;
+    width:auto;
+    padding:8px 14px;
+}
+
+.delBtn{
+    background:#ff5c7a;
+    color:white;
+    width:auto;
+    padding:8px 14px;
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+th,
+td{
+    padding:12px;
+    text-align:center;
+    border:1px solid #eee;
+}
+
+th{
+    background:#e4bdff;
+    color:#333;
+}
+
+.rank{
+    background:#ffe5f1;
+    font-weight:bold;
+}
+
+/* ADMIN */
+
+.admin{
+    margin-top:25px;
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.hidden{
+    display:none;
+}
+
+/* CARD */
+
+.card{
+    background:#fafafa;
+    padding:12px;
+    margin:10px 0;
+    border-radius:12px;
+    border:1px solid #eee;
+}
+
+.search-box {
+    border: 2px solid #7c8cff !important;
+    background-color: #fafffa;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+    header h2{
+        font-size:22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>ประกาศผู้ฝากเงินมากที่สุด</h2>
+</header>
+
+<div class="container">
+
+<div class="topFilter">
+<h3>ค้นหาผลประกาศ</h3>
+<select id="filterDept">
+<option value="">เลือกแผนก</option>
+<option>แผนกวิชาช่างไฟฟ้ากำลัง</option>
+<option>แผนกวิชาเครื่องกล</option>
+<option>แผนกวิชาช่างกลโรงงาน</option>
+<option>แผนกวิชาเทคนิคการเชื่อมและการผลิต</option>
+<option>แผนกวิชาสถาปัตยกรรม</option>
+<option>แผนกวิชาช่างก่อสร้างและโยธา</option>
+<option>แผนกวิชาอิเล็กทรอนิกส์</option>
+<option>แผนกวิชาสามัญสัมพันธ์</option>
+<option>แผนกวิชาคอมพิวเตอร์ธุรกิจ</option>
+<option>แผนกวิชาเทคโนโลยีคอมพิวเตอร์</option>
+<option>แมคคาทรอนิกส์และหุ่นยนต์</option>
+</select>
+
+<select id="filterClass">
+<option value="">เลือกระดับชั้น</option>
+<option>ปวช.1</option>
+<option>ปวช.2</option>
+<option>ปวช.3</option>
+<option>ปวส.1</option>
+<option>ปวส.2</option>
+</select>
+
+<select id="filterRoom">
+<option value="">เลือกห้อง</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+
+<button onclick="render()">ค้นหา</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>อันดับ</th>
+<th>ชื่อ</th>
+<th>ชั้น</th>
+<th>แผนก</th>
+</tr>
+</thead>
+<tbody id="tableBody">
+<tr>
+<td colspan="4">กรุณาเลือกข้อมูล</td>
+</tr>
+</tbody>
+</table>
+
+<div class="admin">
+<h3>เข้าสู่หลังบ้าน</h3>
+<input type="password" id="pass" placeholder="รหัสผ่าน">
+<button onclick="login()">เข้าสู่ระบบ</button>
+
+<div id="adminPanel" class="hidden">
+<hr>
+<h3>เพิ่ม / แก้ไขข้อมูล</h3>
+<input id="name" placeholder="ชื่อ">
+
+<select id="class">
+<option value="">เลือกระดับชั้น</option>
+<option>ปวช.1</option>
+<option>ปวช.2</option>
+<option>ปวช.3</option>
+<option>ปวส.1</option>
+<option>ปวส.2</option>
+</select>
+
+<select id="dept">
+<option value="">เลือกแผนก</option>
+<option>แผนกวิชาช่างไฟฟ้ากำลัง</option>
+<option>แผนกวิชาเครื่องกล</option>
+<option>แผนกวิชาช่างกลโรงงาน</option>
+<option>แผนกวิชาเทคนิคการเชื่อมและการผลิต</option>
+<option>แผนกวิชาสถาปัตยกรรม</option>
+<option>แผนกวิชาช่างก่อสร้างและโยธา</option>
+<option>แผนกวิชาอิเล็กทรอนิกส์</option>
+<option>แผนกวิชาสามัญสัมพันธ์</option>
+<option>แผนกวิชาคอมพิวเตอร์ธุรกิจ</option>
+<option>แผนกวิชาเทคโนโลยีคอมพิวเตอร์</option>
+<option>แมคคาทรอนิกส์และหุ่นยนต์</option>
+</select>
+
+<input id="room" placeholder="ห้อง">
+<input id="money" type="number" placeholder="ยอดฝาก (ไม่แสดงหน้าบ้าน)">
+<button id="saveBtn" class="saveBtn">บันทึก</button>
+
+<h3>รายการทั้งหมด</h3>
+<input type="text" id="searchName" class="search-box" placeholder="🔍 พิมพ์ชื่อเพื่อค้นหาในรายการทั้งหมด..." oninput="renderSaved()">
+
+<div id="savedList"></div>
+</div>
+</div>
+
+</div>
+<div style="display:none;">
+    <h3>รายการทั้งหมด</h3>
+
+    <input type="text" id="searchName" class="search-box"
+    placeholder="🔍 พิมพ์ชื่อเพื่อค้นหาในรายการทั้งหมด..."
+    oninput="renderSaved()">
+
+    <div id="savedList"></div>
+</div>
+<script>
+const PASSWORD = "5700200";
+
+let people = JSON.parse(localStorage.getItem("people")) || [];
+let editIndex = -1;
+
+/* LOGIN */
+function login(){
+    let p = document.getElementById("pass").value;
+    if(p === PASSWORD){
+        document.getElementById("adminPanel").classList.remove("hidden");
+        renderSaved();
+        alert("เข้าสู่หลังบ้านสำเร็จ");
+    } else {
+        alert("รหัสผ่านไม่ถูกต้อง");
+    }
+}
+
+/* SAVE */
+document.getElementById("saveBtn").onclick = savePerson;
+
+function savePerson(){
+    let obj = {
+        name: document.getElementById("name").value || "ไม่มีชื่อ",
+        classs: document.getElementById("class").value || "-",
+        dept: document.getElementById("dept").value || "-",
+        room: document.getElementById("room").value || "-",
+        money: Number(document.getElementById("money").value || 0)
+    };
+
+    if(editIndex === -1){
+        people.push(obj);
+    } else {
+        people[editIndex] = obj;
+        editIndex = -1;
+        document.getElementById("saveBtn").innerText = "บันทึก";
+    }
+
+    localStorage.setItem("people", JSON.stringify(people));
+    clearForm();
+    render();
+    renderSaved();
+}
+
+/* EDIT */
+function editPerson(i){
+    let p = people[i];
+    document.getElementById("name").value = p.name;
+    document.getElementById("class").value = p.classs;
+    document.getElementById("dept").value = p.dept;
+    document.getElementById("room").value = p.room;
+    document.getElementById("money").value = p.money;
+    editIndex = i;
+    document.getElementById("saveBtn").innerText = "อัปเดตข้อมูล";
+}
+
+/* DELETE */
+function deletePerson(i){
+    if(confirm("ลบข้อมูลนี้หรือไม่?")){
+        people.splice(i,1);
+        localStorage.setItem("people", JSON.stringify(people));
+        render();
+        renderSaved();
+    }
+}
+
+/* SAVED LIST */
+function renderSaved(){
+    let box = document.getElementById("savedList");
+    let query = document.getElementById("searchName").value.trim().toLowerCase();
+    box.innerHTML = "";
+
+    if(people.length === 0){
+        box.innerHTML = "ยังไม่มีข้อมูล";
+        return;
+    }
+
+    let hasItems = false;
+    people.forEach((p, i) => {
+        if(query === "" || p.name.toLowerCase().includes(query)){
+            hasItems = true;
+            box.innerHTML += `
+            <div class="card">
+                <b>${p.name}</b><br><br>
+                ${p.classs} | ${p.dept} | ห้อง ${p.room}<br>
+                ยอดฝาก : ${p.money.toLocaleString()} บาท<br><br>
+                <button class="editBtn" onclick="editPerson(${i})">แก้ไข</button>
+                <button class="delBtn" onclick="deletePerson(${i})">ลบ</button>
+            </div>`;
+        }
+    });
+
+    if(!hasItems){
+        box.innerHTML = "ไม่พบชื่อที่ตรงกับการค้นหา";
+    }
+}
+
+/* TABLE */
+function render(){
+    let body = document.getElementById("tableBody");
+    body.innerHTML = "";
+
+    let dept = document.getElementById("filterDept").value;
+    let classs = document.getElementById("filterClass").value;
+    let room = document.getElementById("filterRoom").value;
+
+    if(!dept || !classs || !room){
+        body.innerHTML = `<tr><td colspan="4">กรุณาเลือกข้อมูลให้ครบ</td></tr>`;
+        return;
+    }
+
+    let filtered = people.filter(p => 
+        p.dept === dept && p.classs === classs && p.room === room
+    );
+
+    // แก้ไขจุดนี้เรียบร้อยแล้ว (เติมวงเล็บเปิด [ ด้านหน้า)
+    let sorted = [...filtered]
+        .sort((a,b) => b.money - a.money)
+        .slice(0,5);
+
+    if(sorted.length === 0){
+        body.innerHTML = `<tr><td colspan="4">ไม่มีข้อมูล</td></tr>`;
+        return;
+    }
+
+    sorted.forEach((p, i) => {
+        body.innerHTML += `
+        <tr>
+            <td class="rank">${i+1}</td>
+            <td>${p.name}</td>
+            <td>${p.classs}</td>
+            <td>${p.dept}</td>
+        </tr>`;
+    });
+}
+
+/* CLEAR FORM */
+function clearForm(){
+    document.getElementById("name").value = "";
+    document.getElementById("class").value = "";
+    document.getElementById("dept").value = "";
+    document.getElementById("room").value = "";
+    document.getElementById("money").value = "";
+    document.getElementById("searchName").value = "";
+}
+</script>
+<script>
+document.addEventListener('contextmenu', event => event.preventDefault());
+
+document.onkeydown = function(e) {
+    if (
+        e.keyCode == 123 || 
+        (e.ctrlKey && e.shiftKey && e.keyCode == 73) ||
+        (e.ctrlKey && e.shiftKey && e.keyCode == 74) ||
+        (e.ctrlKey && e.keyCode == 85)
+    ) {
+        return false;
+    }
+}
+</script>
+</body>
+</html>
